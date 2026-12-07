@@ -1,3 +1,5 @@
+/** The live site. */
+export const SITE_URL = "https://eqlforge.lokisoft.xyz";
 export const REPO = "LokiRothbrook/EQLForge";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;

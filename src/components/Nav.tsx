@@ -7,9 +7,9 @@ import { Download, Github } from "./Icons";
 const LINKS = [
   ["#looks", "Looks"],
   ["#features", "Features"],
-  ["#tour", "Tour"],
+  ["#tour", "Screenshots"],
   ["#start", "Getting started"],
-  ["#faq", "FAQ"],
+  ["#faq", "Questions"],
 ];
 
 export default function Nav() {

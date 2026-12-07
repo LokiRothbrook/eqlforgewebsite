@@ -25,7 +25,7 @@ export const FALLBACK: Release = {
   live: false,
   files: {
     windows: [{ label: "Windows installer", note: ".exe", url: LATEST_URL, size: 0 }],
-    mac: [{ label: "macOS disk image", note: ".dmg", url: LATEST_URL, size: 0 }],
+    mac: [{ label: "Mac installer", note: ".dmg", url: LATEST_URL, size: 0 }],
     linux: [{ label: "AppImage", note: "any distro", url: LATEST_URL, size: 0 }],
   },
 };
@@ -39,23 +39,23 @@ export function sortAssets(assets: GhAsset[]): Record<OS, FileLink[]> {
     if (n.endsWith(".sig") || n.endsWith(".json") || n.endsWith(".tar.gz") || n.endsWith(".zip")) continue;
     const f = { url: a.browser_download_url, size: a.size };
     if (n.endsWith("-setup.exe") || n.endsWith(".exe")) out.windows.push({ ...f, label: "Windows installer", note: ".exe" });
-    else if (n.endsWith(".msi")) out.windows.push({ ...f, label: "Windows MSI", note: "for IT deployment" });
+    else if (n.endsWith(".msi")) out.windows.push({ ...f, label: "Other installer (.msi)", note: ".msi" });
     else if (n.endsWith(".dmg")) {
       const arm = /aarch64|arm64/.test(n);
       const intel = /_x64|x86_64|intel/.test(n);
-      out.mac.push({ ...f, label: arm ? "macOS (Apple silicon)" : intel ? "macOS (Intel)" : "macOS disk image", note: "Apple silicon and Intel" });
-    } else if (n.endsWith(".appimage")) out.linux.push({ ...f, label: "AppImage", note: "any distro, updates itself" });
-    else if (n.endsWith(".deb")) out.linux.push({ ...f, label: "Debian / Ubuntu", note: ".deb" });
-    else if (n.endsWith(".rpm")) out.linux.push({ ...f, label: "Fedora / openSUSE", note: ".rpm" });
+      out.mac.push({ ...f, label: arm ? "Mac (Apple silicon)" : intel ? "Mac (Intel)" : "Mac installer", note: ".dmg" });
+    } else if (n.endsWith(".appimage")) out.linux.push({ ...f, label: "AppImage", note: "any Linux" });
+    else if (n.endsWith(".deb")) out.linux.push({ ...f, label: "Ubuntu, Mint, Debian (.deb)", note: ".deb" });
+    else if (n.endsWith(".rpm")) out.linux.push({ ...f, label: "Fedora, openSUSE (.rpm)", note: ".rpm" });
   }
   // the .exe installer before the .msi; the AppImage first on Linux
   out.windows.sort((a, b) => Number(b.note === ".exe") - Number(a.note === ".exe"));
-  const linuxOrder = ["AppImage", "Debian / Ubuntu", "Fedora / openSUSE"];
+  const linuxOrder = ["AppImage", "Ubuntu, Mint, Debian (.deb)", "Fedora, openSUSE (.rpm)"];
   out.linux.sort((a, b) => linuxOrder.indexOf(a.label) - linuxOrder.indexOf(b.label));
   return out;
 }
 
-const KEY = "eqlf-release";
+const KEY = "eqlf-release-v2"; // bump when the button labels change
 
 // One shared copy of the newest release: fetched once per visit, cached for the session.
 let current: Release = FALLBACK;
@@ -118,6 +118,6 @@ export function useOS(): OS | null {
   return useSyncExternalStore(() => () => {}, detectOS, () => null);
 }
 
-export const OS_NAME: Record<OS, string> = { windows: "Windows", mac: "macOS", linux: "Linux" };
+export const OS_NAME: Record<OS, string> = { windows: "Windows", mac: "Mac", linux: "Linux" };
 
 export const mb = (n: number) => (n ? `${(n / 1048576).toFixed(n > 104857600 ? 0 : 1)} MB` : "");

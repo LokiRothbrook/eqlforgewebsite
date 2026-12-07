@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans, Cinzel, Cinzel_Decorative } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Cinzel({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "900"] });
@@ -7,14 +8,15 @@ const deco = Cinzel_Decorative({ variable: "--font-deco", subsets: ["latin"], we
 const body = Alegreya_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 const description =
-  "Build your own EverQuest Legends UI from the game files already on your computer. Neon, fantasy and classic looks, your own colors, all your bags in one window and much more. Free, no art editing, no XML.";
+  "Make your own custom UI for EverQuest Legends in a few clicks. Pick a look, choose your colors and press Build. Free for Windows, Linux and Mac.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://eqlforge.lokisoft.xyz"),
-  title: "EQL Forge: forge your own EverQuest Legends UI",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || SITE_URL),
+  title: "EQL Forge: make your own EverQuest Legends UI",
+  alternates: { canonical: "/" },
   description,
   applicationName: "EQL Forge",
-  keywords: ["EverQuest Legends", "EQL", "UI", "skin", "EverQuest UI", "UI builder", "EQL Forge"],
+  keywords: ["EverQuest Legends", "EQL", "EverQuest UI", "EverQuest Legends UI", "custom UI", "UI skin", "EQL Forge"],
   authors: [{ name: "Loki Rothbrook" }],
   openGraph: {
     title: "EQL Forge",

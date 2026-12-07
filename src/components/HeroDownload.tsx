@@ -17,7 +17,7 @@ export default function HeroDownload() {
         <a className="btn primary big" href={file ? file.url : "#download"}>
           <Icon />
           <span>
-            {os ? `Download for ${OS_NAME[os]}` : "Download free"}
+            {os ? `Download for ${OS_NAME[os]}` : "Download"}
             <span className="sub">
               Version {rel.version}
               {file && file.size ? ` · ${mb(file.size)}` : ""}
@@ -27,8 +27,8 @@ export default function HeroDownload() {
         <a className="btn big" href="#looks">See the looks</a>
       </div>
       <p className="meta">
-        Free and open source · Windows, Linux and macOS ·{" "}
-        <a href="#download">{os ? "Other systems" : "All downloads"}</a>
+        Free · Windows, Linux and Mac ·{" "}
+        <a href="#download">{os ? "Other downloads" : "All downloads"}</a>
       </p>
     </>
   );

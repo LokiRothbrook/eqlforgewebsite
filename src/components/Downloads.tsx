@@ -5,9 +5,9 @@ import { RELEASES_URL } from "@/lib/site";
 import { Apple, Download, Linux, Windows } from "./Icons";
 
 const CARDS: { os: OS; icon: typeof Windows; blurb: string }[] = [
-  { os: "windows", icon: Windows, blurb: "Windows 10 and 11. The installer adds EQL Forge to the Start menu and keeps it up to date with one click." },
-  { os: "linux", icon: Linux, blurb: "The AppImage runs on any distro and updates itself. Prefer packages? Grab the .deb or .rpm. Finds Lutris, Wine and Steam installs on its own." },
-  { os: "mac", icon: Apple, blurb: "One universal build for Apple silicon and Intel Macs. Open the disk image and drag EQL Forge to Applications." },
+  { os: "windows", icon: Windows, blurb: "For Windows 10 and 11." },
+  { os: "linux", icon: Linux, blurb: "Not sure which one? Get the AppImage. It works on any Linux and updates itself." },
+  { os: "mac", icon: Apple, blurb: "For Apple silicon and Intel Macs." },
 ];
 
 export default function Downloads() {
@@ -18,8 +18,8 @@ export default function Downloads() {
     <>
       <p className="muted" style={{ marginBottom: 40 }}>
         Version <b style={{ color: "var(--gold-hi)" }}>{rel.version}</b>
-        {when ? ` · released ${when}` : ""} ·{" "}
-        <a href={rel.url} target="_blank" rel="noreferrer">Release notes</a>
+        {when ? ` · ${when}` : ""} ·{" "}
+        <a href={rel.url} target="_blank" rel="noreferrer">What&apos;s new</a>
       </p>
       <div className="dl-cards">
         {CARDS.map(({ os, icon: Icon, blurb }) => (
@@ -45,8 +45,7 @@ export default function Downloads() {
         ))}
       </div>
       <p className="dl-foot">
-        Every download comes straight from the project&apos;s{" "}
-        <a href={RELEASES_URL} target="_blank" rel="noreferrer">GitHub releases</a>, built from the public source code.
+        All downloads come from EQL Forge&apos;s <a href={RELEASES_URL} target="_blank" rel="noreferrer">GitHub page</a>.
       </p>
     </>
   );

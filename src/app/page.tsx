@@ -9,7 +9,7 @@ import LooksTabs from "@/components/LooksTabs";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import Zoom from "@/components/Zoom";
-import { asset, ISSUES_URL, KOFI_URL, LICENSE_URL, POLICY_URL, RELEASES_URL, REPO_URL } from "@/lib/site";
+import { asset, ISSUES_URL, KOFI_URL, LICENSE_URL, POLICY_URL, RELEASES_URL, REPO_URL, SITE_URL } from "@/lib/site";
 
 const TEXTURES = ["leather", "marble", "plate", "stone", "bark", "wood", "damask", "hide", "starchart", "fur"];
 const TEXTURE_NAME: Record<string, string> = { starchart: "Star chart" };
@@ -26,78 +26,68 @@ const RINGS: [string, string][] = [
 const TOUR = [
   { file: "my-uis", caption: "My UIs" },
   { file: "forge-start", caption: "Pick a starting look" },
-  { file: "forge-fantasy", caption: "Sixteen fantasy class themes" },
-  { file: "forge-colors", caption: "33 color presets" },
+  { file: "forge-fantasy", caption: "16 class themes" },
+  { file: "forge-colors", caption: "33 color sets" },
   { file: "forge-backgrounds", caption: "Backgrounds and textures" },
-  { file: "forge-icons", caption: "Buttons, icons and close-ups" },
+  { file: "forge-icons", caption: "Buttons and icons" },
   { file: "forge-bags", caption: "All your bags in one window" },
   { file: "forge-player", caption: "Player window options" },
-  { file: "settings-backups", caption: "Settings backups" },
-  { file: "settings-about", caption: "About and updates" },
+  { file: "settings-backups", caption: "Backups" },
+  { file: "settings-about", caption: "Updates" },
   { file: "icons", caption: "Neon and fantasy icons" },
-  { file: "fantasy-parts", caption: "Fantasy slots and window art" },
+  { file: "fantasy-parts", caption: "Fantasy item slots" },
 ];
 
 const MORE = [
-  { icon: I.Cursor, title: "Cursors", text: "Neon or fantasy cursor sets to match your look." },
-  { icon: I.Compass, title: "Compass and clock", text: "Show only the rows you want: zone, location, Norrath time and local time. Or a big digital clock." },
-  { icon: I.Book, title: "Spellbooks", text: "A star-filled galaxy spellbook or a leather-bound grimoire." },
-  { icon: I.Droplet, title: "Liquid bars", text: "Animated health and mana bars with a liquid shimmer." },
-  { icon: I.Layout, title: "Window layouts", text: "Optional designed layouts for 720p, 1080p, 1440p and 4K screens." },
-  { icon: I.Sparkle, title: "Title button colors", text: "Pick the color of the close, minimize and help buttons, or let EQL Forge choose one that stands out." },
+  { icon: I.Cursor, title: "Cursors", text: "Neon or fantasy mouse cursors." },
+  { icon: I.Compass, title: "Compass and clock", text: "Show only what you want: zone, location, game time or real time. Or just a big clock." },
+  { icon: I.Book, title: "Spellbooks", text: "A starry spellbook or an old leather one." },
+  { icon: I.Droplet, title: "Health and mana bars", text: "Animated bars that look like liquid." },
+  { icon: I.Layout, title: "Window layouts", text: "Ready-made window layouts for screens from 720p to 4K." },
+  { icon: I.Sparkle, title: "Button colors", text: "Pick the color of the close, minimize and help buttons." },
 ];
 
 const FAQ: [string, React.ReactNode][] = [
-  [
-    "Is EQL Forge free?",
-    <>Yes, completely, and it always will be. It&apos;s open source under the MIT license. There are no ads, accounts or paid features.</>,
-  ],
+  ["Is EQL Forge free?", <>Yes. No ads, no accounts, nothing to pay for. The code is public, so anyone can check what it does.</>],
   [
     "Does it change my game files?",
-    <>No. EQL Forge reads the game&apos;s own <code>default_modern</code> UI and writes your UI as a new folder next to it. The game&apos;s own UI files are never changed, and <code>/loadskin default_modern 1</code> always takes you back.</>,
+    <>No. Your UI is saved as a new folder next to the game&apos;s own UI. To go back to the normal UI, type <code>/loadskin default_modern 1</code> in game.</>,
   ],
   [
     "Is a custom UI allowed?",
-    <>Custom UI skins are a standard feature of the game, loaded with its own <code>/loadskin</code> command. EQL Forge only writes a skin folder. It doesn&apos;t run alongside the game, read its memory or automate anything.</>,
+    <>Custom UIs are a normal part of the game. You load them with the game&apos;s own <code>/loadskin</code> command. EQL Forge only makes the UI. It doesn&apos;t run while you play.</>,
   ],
-  [
-    "What happens when the game is patched?",
-    <>If a patch changes the UI files, open EQL Forge, open your UI and press <b>Rebuild</b>. It&apos;s made again from the new files with all your choices kept.</>,
-  ],
+  ["What happens after a game patch?", <>If a patch changes the UI, open EQL Forge, open your UI and press <b>Rebuild</b>. Your choices are kept.</>],
   [
     "Can I share my UI with friends?",
-    <>Yes. Share the recipe: a small file with only your choices in it, never any game files. Your friend opens it in their own EQL Forge and it&apos;s built from their own install.</>,
+    <>Yes. Send them the share file from My UIs. It only has your choices in it, so their EQL Forge builds the UI from their own game.</>,
   ],
   [
-    "Why does Windows show a SmartScreen warning?",
-    <>The installer isn&apos;t code-signed yet (signing through the SignPath Foundation is on the way). Choose <b>More info → Run anyway</b>. Every installer is built from the public source code by GitHub, and you can read exactly how in the <a href={POLICY_URL} target="_blank" rel="noreferrer">code signing policy</a>.</>,
+    "Why does Windows warn me when I install it?",
+    <>Windows shows this warning for new programs that aren&apos;t signed yet. Signing is on the way. Until then, click <b>More info</b>, then <b>Run anyway</b>.</>,
   ],
-  [
-    "macOS says it can't open EQL Forge.",
-    <>The Mac build isn&apos;t notarized by Apple. The first time, right-click EQL Forge in Applications and choose <b>Open</b>, then confirm.</>,
-  ],
+  ["My Mac won't open it.", <>The first time, right-click EQL Forge in Applications, choose <b>Open</b>, then confirm.</>],
   [
     "Does it collect any data?",
-    <>No. There&apos;s no analytics or telemetry. The only thing it asks the internet for is whether a new version is out, and you can turn that off in <b>Settings &amp; Backups → About</b>.</>,
+    <>No. The only thing it checks online is whether a new version is out. You can turn that off in <b>Settings &amp; Backups → About</b>.</>,
   ],
   [
-    "My chat windows disappeared after loading a skin.",
-    <>Camp to character select and log back in. If anything else looks wrong, open <b>Settings &amp; Backups</b> in EQL Forge, pick a backup and press <b>Restore</b>.</>,
+    "My chat windows disappeared after loading a UI.",
+    <>Go to character select and log back in. If anything else looks wrong, open <b>Settings &amp; Backups</b> in EQL Forge and restore a backup.</>,
   ],
   [
-    "Can I mix neon and fantasy parts?",
-    <>Yes. Every part is its own choice: borders, title bars, buttons, scrollbars, icons, item slots, bars, window art and text can each use the game&apos;s own art, a neon style or a fantasy style.</>,
+    "Can I mix neon and fantasy pieces?",
+    <>Yes. Borders, buttons, icons, item slots, bars and more can each be neon, fantasy or the game&apos;s own style.</>,
   ],
   [
-    "Where does EQL Forge look for the game?",
-    <>It finds EverQuest Legends on its own in most setups, including Steam, the game&apos;s launcher, and Lutris or Wine installs on Linux. If it can&apos;t, point it at the folder with <code>eqgame.exe</code> in it.</>,
+    "EQL Forge can't find my game.",
+    <>It checks the usual places, like Steam and the game&apos;s launcher (and Lutris or Wine on Linux). If it still can&apos;t find it, pick the folder that has <code>eqgame.exe</code> in it.</>,
   ],
 ];
 
-function Head({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
+function Head({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="head reveal">
-      <span className="eyebrow">{eyebrow}</span>
       <h2 className="gilded">{title}</h2>
       <I.Divider />
       {children && <p>{children}</p>}
@@ -105,11 +95,10 @@ function Head({ eyebrow, title, children }: { eyebrow: string; title: string; ch
   );
 }
 
-function Feature(p: { kicker: string; title: string; flip?: boolean; media: React.ReactNode; children: React.ReactNode }) {
+function Feature(p: { title: string; flip?: boolean; media: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className={`feature reveal${p.flip ? " flip" : ""}`}>
       <div>
-        <span className="kicker">{p.kicker}</span>
         <h3>{p.title}</h3>
         {p.children}
       </div>
@@ -117,10 +106,26 @@ function Feature(p: { kicker: string; title: string; flip?: boolean; media: Reac
     </div>
   );
 }
+// Tells search engines what EQL Forge is (free software for Windows, Linux and Mac).
+const STRUCTURED = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "EQL Forge",
+  description: "Make your own custom UI for EverQuest Legends. Pick a look, choose your colors and press Build.",
+  url: SITE_URL,
+  image: `${SITE_URL}/img/og.jpg`,
+  applicationCategory: "GameApplication",
+  operatingSystem: "Windows, Linux, macOS",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Organization", name: "Lokisoft" },
+  downloadUrl: `${SITE_URL}/#download`,
+  license: LICENSE_URL,
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED) }} />
       <Nav />
       <Reveal />
       <main id="top">
@@ -129,11 +134,11 @@ export default function Home() {
           <Embers />
           <div className="wrap">
             <div>
-              <div className="tag">An EverQuest Legends UI builder</div>
+              <div className="tag">For EverQuest Legends</div>
               <h1 className="gilded">EQL Forge</h1>
               <p className="lead">
-                Forge your own UI from <b>the game files already on your computer</b>. Neon, fantasy and classic looks, your own colors, all
-                your bags in one window and much more. <b>No art editing. No XML.</b>
+                Make your own custom UI in a few clicks. Pick a look, choose your colors and press <b>Build</b>. No art or computer skills
+                needed.
               </p>
               <HeroDownload />
             </div>
@@ -143,7 +148,7 @@ export default function Home() {
                 <figcaption>Neon</figcaption>
               </figure>
               <figure>
-                <img src={asset("/img/looks/fantasy-paladin.webp")} alt="Fantasy paladin look" width={360} height={606} />
+                <img src={asset("/img/looks/fantasy-paladin.webp")} alt="Fantasy paladin look" width={360} height={606} fetchPriority="high" />
                 <figcaption>Fantasy</figcaption>
               </figure>
               <figure>
@@ -158,29 +163,18 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="strip">
-          <div className="wrap">
-            <span><I.Heart />Free and open source</span>
-            <span><I.Lock />Never changes the game&apos;s files</span>
-            <span><I.Refresh />Patch-proof</span>
-            <span><I.Shield />Backs up your settings</span>
-            <span><I.Anvil />Windows, Linux and macOS</span>
-          </div>
-        </div>
-
         {/* ---------------- how it works ---------------- */}
         <section id="how">
           <div className="wrap">
-            <Head eyebrow="How it works" title="Built from your own game">
-              EQL Forge reads the game&apos;s own UI from your install, applies your choices, and writes the result as a new skin folder right
-              next to it. Then you load it in game with <code>/loadskin</code>.
+            <Head title="How it works">
+              EQL Forge makes your UI as a new folder in your game folder. You switch to it in game with one command.
             </Head>
             <div className="pillars">
               {[
-                { icon: I.Anvil, title: "Forged on your PC", text: "Nothing from the game is shipped, downloaded or uploaded. Every skin is built from your own copy of the game." },
-                { icon: I.Lock, title: "Game files untouched", text: "Your UI is its own folder. /loadskin default_modern 1 always takes you back to the game's UI." },
-                { icon: I.Refresh, title: "Patch-proof", text: "When a patch changes the UI files, press Rebuild and your UI is made again with all your choices." },
-                { icon: I.Shield, title: "Settings kept safe", text: "Every change to your game settings files is backed up first, and any backup restores in one click." },
+                { icon: I.Anvil, title: "Made on your PC", text: "Your UI is made from the game already on your computer. Nothing is downloaded from anywhere else." },
+                { icon: I.Lock, title: "Your game stays safe", text: "The game's own UI is never changed. You can switch back to it any time." },
+                { icon: I.Refresh, title: "Easy after patches", text: "If a patch changes the UI, open EQL Forge and press Rebuild." },
+                { icon: I.Shield, title: "Settings backed up", text: "Before EQL Forge changes a game setting, it saves a copy you can restore." },
               ].map(({ icon: Icon, title, text }, i) => (
                 <div key={title} className="frame pillar reveal" style={{ transitionDelay: `${i * 90}ms` }}>
                   <div className="glyph"><Icon /></div>
@@ -195,10 +189,7 @@ export default function Home() {
         {/* ---------------- looks ---------------- */}
         <section id="looks" className="band">
           <div className="wrap">
-            <Head eyebrow="Choose your path" title="Three looks, endless UIs">
-              Start from Classic, Neon or one of sixteen Fantasy class themes, then change anything you like. The preview is drawn from your own
-              game files and updates as you go.
-            </Head>
+            <Head title="Pick a look">Start from one of three styles, then change anything you like.</Head>
             <div className="reveal">
               <LooksTabs />
             </div>
@@ -213,32 +204,18 @@ export default function Home() {
         {/* ---------------- features ---------------- */}
         <section id="features">
           <div className="wrap">
-            <Head eyebrow="The armory" title="Every part, your way">
-              Each piece of the UI is its own choice. Mix and match until it feels like yours.
-            </Head>
+            <Head title="Features">Change as much or as little as you like.</Head>
 
-            <Feature kicker="Start from a look" title="Sixteen class themes" media={<Zoom file="forge-fantasy" caption="Fantasy class themes" />}>
-              <p>
-                Every Fantasy class theme comes with its own colors and a textured background. Pick one as a starting point and change anything from
-                there, or start from Neon or Classic instead.
-              </p>
-              <ul>
-                <li><b>Live preview</b> drawn from your own game files</li>
-                <li><b>Close-ups</b> of each part before you build</li>
-                <li><b>Undo anything</b> by picking the game&apos;s own part again</li>
-              </ul>
+            <Feature title="See it before you build it" media={<Zoom file="forge-fantasy" caption="Fantasy class themes" />}>
+              <p>Every change shows up in the preview right away. Close-ups let you check buttons, icons and item slots before you build.</p>
             </Feature>
 
-            <Feature flip kicker="Colors" title="33 presets and any color you like" media={<Zoom file="forge-colors" caption="All the color presets" />}>
-              <p>
-                Ready-made color presets for Neon, Classic and every class, any main and accent color you like, and your own saved color sets to reuse
-                across UIs.
-              </p>
+            <Feature flip title="Any colors you like" media={<Zoom file="forge-colors" caption="All the color sets" />}>
+              <p>Choose from 33 ready-made color sets, one for every class, or pick your own colors. Save your favorites to use again.</p>
             </Feature>
 
             <Feature
-              kicker="Backgrounds"
-              title="Nebulas, starfields and fine materials"
+              title="Backgrounds"
               media={
                 <>
                   <Zoom file="forge-backgrounds" caption="Backgrounds" />
@@ -253,25 +230,18 @@ export default function Home() {
                 </>
               }
             >
+              <p>Space backgrounds, 10 textures you can recolor, or any picture of your own.</p>
+            </Feature>
+
+            <Feature flip title="Borders, buttons and icons" media={<Compare part="icons" alt="Toolbar, EQL and store buttons and difficulty selector" />}>
               <p>
-                Nebula and starfield backgrounds, ten recolorable fantasy textures (each in your own colors or its natural ones), or any picture of your
-                own, made into a seamless tile.
+                Glowing or simple borders, metal or tinted title bars, and neon or fantasy icons for the toolbar, the EQL and store buttons and the
+                difficulty selector. Use the switch to compare.
               </p>
             </Feature>
 
-            <Feature flip kicker="Borders and title bars" title="Frames fit for a hero" media={<Compare part="icons" alt="Toolbar, EQL and store buttons and difficulty selector" />}>
-              <ul>
-                <li><b>Glowing neon borders</b>, simple line borders, or the game&apos;s own</li>
-                <li><b>Tinted or metal title bars</b> with a pulsing gem</li>
-                <li><b>Your own color</b> for the close, minimize and help buttons</li>
-                <li><b>Neon line icons or engraved metal medallions</b> for the toolbar, the EQL and store buttons and the difficulty selector</li>
-                <li><b>Glass buttons</b> and rounded scrollbars</li>
-              </ul>
-            </Feature>
-
             <Feature
-              kicker="Slots and window art"
-              title="Item slots, hotbuttons and spell gems"
+              title="Item slots and spell gems"
               media={
                 <div className="pair">
                   <Compare part="slots" alt="Item slots" />
@@ -279,27 +249,18 @@ export default function Home() {
                 </div>
               }
             >
-              <p>
-                Item slots, hotbuttons and spell gems drawn to match your look, plus window art, health and mana bars and text that each use the
-                game&apos;s own style or a new one. Flip between the neon and fantasy versions to compare.
-              </p>
+              <p>Item slots, hotbuttons and spell gems drawn to match your look. Use the switches to compare neon and fantasy.</p>
             </Feature>
 
-            <Feature flip kicker="Inventory" title="All your bags in one window" media={<Zoom file="forge-bags" caption="Bags and bank" />}>
+            <Feature flip title="All your bags in one window" media={<Zoom file="forge-bags" caption="Bags and bank" />}>
               <p>
-                Every inventory bag in one window, color-coded so you always know which bag an item is in, plus matching bank windows with a bank bag
-                bar.
+                Every bag in one window, each with its own color, so you always know where an item is. Your bank gets the same. EQL Forge can read
+                your real bag sizes from the game, so everything fits.
               </p>
-              <ul>
-                <li><b>Fits your real bags:</b> EQL Forge reads your bag sizes from the game (<code>/outputfile inventory</code>)</li>
-                <li><b>Neon or Classic color sets</b>, or pick each bag&apos;s color yourself</li>
-                <li><b>Filled or border-only</b> slots</li>
-              </ul>
             </Feature>
 
             <Feature
-              kicker="Player, target and pet"
-              title="Know what's happening at a glance"
+              title="Player and target windows"
               media={
                 <>
                   <Zoom file="forge-player" caption="Player window options" />
@@ -311,25 +272,25 @@ export default function Home() {
                         <i className="mp" />
                         <i className="en" />
                       </div>
-                      <div className="lbl">Auto attack on: the border flashes</div>
+                      <div className="lbl">Flashes while auto attack is on</div>
                     </div>
                     <div>
                       <div className="bars-box con">
                         <div className="nm">a gnoll pup</div>
                         <i className="hp" />
                       </div>
-                      <div className="lbl">Target border in its con color</div>
+                      <div className="lbl">Shows your target&apos;s con color</div>
                     </div>
                   </div>
                 </>
               }
             >
               <ul>
-                <li><b>A stats panel</b> on your player window (small on either side, or large above or below) with the stats you pick, including unspent AA points</li>
-                <li><b>Item slots on your player window:</b> primary, secondary and range, or any worn or bag slot, in the size and position you choose</li>
-                <li><b>Auto attack border</b> that flashes while you&apos;re attacking, at the speed you like</li>
-                <li><b>Con border</b> on the target window in your target&apos;s con color, each border up to 16 px thick</li>
-                <li><b>Buffs</b> on top, on the bottom or off, % next to your bars, and a wider pet window with HP numbers</li>
+                <li>A stats panel with the stats you choose, including unspent AA</li>
+                <li>Item slots on your player window, like your weapons</li>
+                <li>A red border that flashes while auto attack is on</li>
+                <li>A border around your target in its con color</li>
+                <li>Buffs above, below or hidden, and a wider pet window</li>
               </ul>
             </Feature>
           </div>
@@ -338,9 +299,7 @@ export default function Home() {
         {/* ---------------- rings ---------------- */}
         <section className="band tight">
           <div className="wrap">
-            <Head eyebrow="Target rings" title="A ring for every class">
-              Neon plasma rings, or a ring for every class from the fantasy themes, always in your target&apos;s con color.
-            </Head>
+            <Head title="Target rings">Glowing rings, or a ring for each class. They always show your target&apos;s con color.</Head>
             <div className="rings reveal">
               {RINGS.map(([f, name]) => (
                 <figure key={f}>
@@ -357,7 +316,7 @@ export default function Home() {
         {/* ---------------- and more ---------------- */}
         <section className="tight">
           <div className="wrap">
-            <Head eyebrow="And more" title="Little things that matter" />
+            <Head title="And more" />
             <div className="cards">
               {MORE.map(({ icon: Icon, title, text }, i) => (
                 <div key={title} className="frame card reveal" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
@@ -369,19 +328,17 @@ export default function Home() {
             </div>
 
             <div style={{ marginTop: 110 }}>
-              <Feature kicker="Your UIs" title="Saved, rebuilt and shared" media={<Zoom file="my-uis" caption="My UIs" />}>
+              <Feature title="Save and share your UIs" media={<Zoom file="my-uis" caption="My UIs" />}>
                 <p>
-                  Keep as many UIs as you like. Edit, rebuild, duplicate or share them. A shared recipe holds only your choices, never game files, so
-                  friends open it in their own EQL Forge and it&apos;s built from their own install.
+                  Make as many UIs as you like. To share one, send a friend a small file. It only holds your choices, so their EQL Forge builds it from
+                  their own game.
                 </p>
               </Feature>
-              <Feature flip kicker="Peace of mind" title="Backups and one-click updates" media={<Zoom file="settings-backups" caption="Settings and backups" />}>
-                <ul>
-                  <li><b>Back up and restore</b> <code>eqclient.ini</code> and your characters&apos; UI and window settings</li>
-                  <li><b>Choose how many</b> automatic backups to keep</li>
-                  <li><b>Edit common settings</b> safely</li>
-                  <li><b>Updates itself:</b> EQL Forge tells you when a new version is out and installs it with one click (or turn the check off)</li>
-                </ul>
+              <Feature flip title="Backups and updates" media={<Zoom file="settings-backups" caption="Backups" />}>
+                <p>
+                  EQL Forge saves a copy of your game settings before it changes them, and you can restore any copy in one click. When a new version of
+                  EQL Forge is out, it tells you and updates itself.
+                </p>
               </Feature>
             </div>
           </div>
@@ -390,9 +347,7 @@ export default function Home() {
         {/* ---------------- tour ---------------- */}
         <section id="tour" className="band">
           <div className="wrap">
-            <Head eyebrow="A look inside" title="Tour the forge">
-              Click any screenshot to see it full size. Use the arrow keys to page through.
-            </Head>
+            <Head title="Screenshots">Click any picture to see it bigger.</Head>
             <div className="reveal">
               <Gallery shots={TOUR} />
             </div>
@@ -402,47 +357,40 @@ export default function Home() {
         {/* ---------------- getting started ---------------- */}
         <section id="start">
           <div className="wrap">
-            <Head eyebrow="Your quest begins" title="Getting started" />
+            <Head title="Getting started" />
             <div className="steps">
               <div className="frame step reveal">
                 <h3>Install</h3>
                 <p>
-                  <a href="#download">Download EQL Forge</a> for your system and install it. On Windows you may need <b>More info → Run anyway</b> the
-                  first time.
+                  <a href="#download">Download EQL Forge</a> and install it. If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.
                 </p>
               </div>
               <div className="frame step reveal" style={{ transitionDelay: "90ms" }}>
                 <h3>Find your game</h3>
-                <p>
-                  EQL Forge looks for EverQuest Legends on its own. If it can&apos;t find it, point it at the folder with <code>eqgame.exe</code> in it.
-                </p>
+                <p>EQL Forge finds EverQuest Legends by itself. If it can&apos;t, show it your game folder.</p>
               </div>
               <div className="frame step reveal" style={{ transitionDelay: "180ms" }}>
-                <h3>Forge your UI</h3>
-                <p>Pick a starting look, change anything you like, and press <b>Build</b>. Your UI is written to the game&apos;s <code>uifiles</code> folder.</p>
+                <h3>Make your UI</h3>
+                <p>Pick a look, change what you like, then press <b>Build</b>.</p>
               </div>
               <div className="frame step reveal" style={{ transitionDelay: "270ms" }}>
                 <h3>Load it in game</h3>
-                <p className="small">Keep your window positions:</p>
+                <p className="small">Type this in game, with your UI&apos;s name:</p>
                 <CopyCmd cmd="/loadskin YourUIName 1" />
-                <p className="small">Or use the designed layout (resets positions):</p>
-                <CopyCmd cmd="/loadskin YourUIName 0" />
+                <p className="small">Use 0 instead of 1 to also use EQL Forge&apos;s window layout. This moves your windows.</p>
               </div>
             </div>
             <div className="notes">
               <div className="frame pad reveal">
-                <h3>Going back</h3>
-                <p className="muted">The game&apos;s own UI is always one command away:</p>
+                <h3>Going back to the normal UI</h3>
+                <p className="muted">Type this in game:</p>
                 <CopyCmd cmd="/loadskin default_modern 1" />
               </div>
               <div className="frame pad reveal" style={{ transitionDelay: "90ms" }}>
-                <h3>After a patch, or if something goes wrong</h3>
-                <p className="muted" style={{ marginBottom: 10 }}>
-                  <b style={{ color: "var(--text)" }}>After a game patch:</b> open EQL Forge, open your UI and press <b>Rebuild</b>.
-                </p>
+                <h3>After a game patch</h3>
                 <p className="muted" style={{ margin: 0 }}>
-                  <b style={{ color: "var(--text)" }}>If something looks wrong:</b> open <b>Settings &amp; Backups</b>, pick a backup and press{" "}
-                  <b>Restore</b>. If chat windows disappear after loading a skin, camp to character select and log back in.
+                  Open EQL Forge, open your UI and press <b>Rebuild</b>. If something looks wrong, go to <b>Settings &amp; Backups</b> and restore a
+                  backup.
                 </p>
               </div>
             </div>
@@ -452,7 +400,7 @@ export default function Home() {
         {/* ---------------- download ---------------- */}
         <section id="download" className="download band">
           <div className="wrap">
-            <Head eyebrow="Claim your copy" title="Download EQL Forge" />
+            <Head title="Download" />
             <div className="reveal">
               <Downloads />
             </div>
@@ -462,7 +410,7 @@ export default function Home() {
         {/* ---------------- FAQ ---------------- */}
         <section id="faq">
           <div className="wrap">
-            <Head eyebrow="Questions" title="Frequently asked" />
+            <Head title="Questions" />
             <div className="faq reveal">
               {FAQ.map(([q, a]) => (
                 <details key={q}>
@@ -480,25 +428,18 @@ export default function Home() {
             <div className="notes" style={{ marginTop: 0 }}>
               <div className="frame cta reveal">
                 <div className="cta-glow" />
-                <span className="eyebrow">Support</span>
-                <h3 style={{ fontSize: 28 }}>Free, and always will be</h3>
-                <p className="muted">
-                  If EQL Forge made your UI better and you&apos;d like to say thanks, you can buy me a coffee. Totally optional.
-                </p>
+                <h3 style={{ fontSize: 28 }}>Support EQL Forge</h3>
+                <p className="muted">EQL Forge is free. If you&apos;d like to say thanks, you can buy me a coffee. Totally optional.</p>
                 <div className="ctas">
                   <a className="btn" href={KOFI_URL} target="_blank" rel="noreferrer"><I.Coffee />Buy me a coffee</a>
                 </div>
               </div>
               <div className="frame cta reveal" style={{ transitionDelay: "90ms" }}>
                 <div className="cta-glow" />
-                <span className="eyebrow">Open source</span>
-                <h3 style={{ fontSize: 28 }}>Made in the open</h3>
-                <p className="muted">
-                  Read the code, report a bug or suggest an idea. Please include your EQL Forge version (Settings &amp; Backups → About).
-                </p>
+                <h3 style={{ fontSize: 28 }}>Found a problem?</h3>
+                <p className="muted">Let me know on GitHub. Please say which version of EQL Forge you have (Settings &amp; Backups → About).</p>
                 <div className="ctas">
-                  <a className="btn" href={REPO_URL} target="_blank" rel="noreferrer"><I.Github />Source code</a>
-                  <a className="btn" href={ISSUES_URL} target="_blank" rel="noreferrer">Report a problem</a>
+                  <a className="btn" href={ISSUES_URL} target="_blank" rel="noreferrer"><I.Github />Report a problem</a>
                 </div>
               </div>
             </div>
@@ -517,7 +458,7 @@ export default function Home() {
               </span>
             </a>
             <p className="muted small" style={{ marginTop: 14, maxWidth: 380 }}>
-              Build your own EverQuest Legends UI from the game files already on your computer.
+              Make your own EverQuest Legends UI.
             </p>
           </div>
           <div>
@@ -526,7 +467,7 @@ export default function Home() {
               <li><a href="#download">Download</a></li>
               <li><a href={RELEASES_URL} target="_blank" rel="noreferrer">All releases</a></li>
               <li><a href="#start">Getting started</a></li>
-              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#faq">Questions</a></li>
             </ul>
           </div>
           <div>
@@ -534,15 +475,14 @@ export default function Home() {
             <ul>
               <li><a href={REPO_URL} target="_blank" rel="noreferrer">Source code</a></li>
               <li><a href={ISSUES_URL} target="_blank" rel="noreferrer">Report a problem</a></li>
-              <li><a href={POLICY_URL} target="_blank" rel="noreferrer">Code signing and privacy policy</a></li>
-              <li><a href={LICENSE_URL} target="_blank" rel="noreferrer">MIT license</a></li>
+              <li><a href={POLICY_URL} target="_blank" rel="noreferrer">Privacy</a></li>
+              <li><a href={LICENSE_URL} target="_blank" rel="noreferrer">License</a></li>
               <li><a href={KOFI_URL} target="_blank" rel="noreferrer">Support on Ko-fi</a></li>
             </ul>
           </div>
           <div className="legal">
-            © 2026 Lokisoft. EverQuest and EverQuest Legends are trademarks of Daybreak Game Company LLC. EQL Forge is a fan-made tool and is not
-            made, endorsed or supported by Daybreak. It contains no game files: every skin is built on your own computer from your own copy of the
-            game.
+            © 2026 Lokisoft. EverQuest and EverQuest Legends are trademarks of Daybreak Game Company LLC. EQL Forge is a fan-made tool. It is not
+            made or supported by Daybreak, and it contains no game files.
           </div>
         </div>
       </footer>
