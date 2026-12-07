@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Sparks drifting up from the forge. Stays still for people who prefer less motion. */
-export default function Embers({ count = 70 }: { count?: number }) {
+export default function Embers({ density = 1 }: { density?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
@@ -25,7 +25,7 @@ export default function Embers({ count = 70 }: { count?: number }) {
     const spawn = (anywhere: boolean): E => ({
       x: Math.random() * w,
       y: anywhere ? Math.random() * h : h + 10,
-      r: 0.6 + Math.random() * 1.8,
+      r: 0.8 + Math.random() * 2.2,
       vy: 0.25 + Math.random() * 0.8,
       vx: (Math.random() - 0.5) * 0.3,
       life: 0,
@@ -33,6 +33,8 @@ export default function Embers({ count = 70 }: { count?: number }) {
       hue: Math.random() < 0.15 ? 270 : 20 + Math.random() * 25,
       ph: Math.random() * Math.PI * 2,
     });
+    // about one spark per 9,000 px² of hero, so big screens get as many as small ones
+    const count = Math.round(Math.min(220, Math.max(50, (w * h) / 9000)) * density);
     const ps: E[] = Array.from({ length: count }, () => spawn(true));
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
@@ -70,6 +72,6 @@ export default function Embers({ count = 70 }: { count?: number }) {
       io.disconnect();
       window.removeEventListener("resize", size);
     };
-  }, [count]);
+  }, [density]);
   return <canvas ref={ref} className="embers" aria-hidden />;
 }

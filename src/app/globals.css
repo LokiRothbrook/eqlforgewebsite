@@ -197,7 +197,7 @@ button.shot:hover { border-color: var(--gold); }
 }
 
 /* ---------- hero ---------- */
-.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; isolation: isolate; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 50px; align-items: center; }
 .hero h1 { font-family: var(--font-deco), var(--font-display), serif; font-size: clamp(54px, 7.5vw, 104px); margin: 0 0 6px; letter-spacing: 0.01em; line-height: 1; }
 .hero .tag { font-family: var(--font-display), serif; color: var(--ember-hi); letter-spacing: 0.3em; text-transform: uppercase; font-size: 14px; margin-bottom: 22px; }
@@ -240,7 +240,7 @@ button.shot:hover { border-color: var(--gold); }
 }
 
 /* embers canvas sits behind the hero content */
-.embers { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 /* trust strip */
 .strip { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: linear-gradient(90deg, transparent, rgba(214, 173, 87, 0.05), transparent); }
