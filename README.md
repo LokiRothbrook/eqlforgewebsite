@@ -39,19 +39,11 @@ cwebp -q 82 -resize 1440 0 ../eqlforge/docs/screenshots/forge-colors.png -o publ
 
 ## Deploying
 
-The live site is **https://eqlforge.lokisoft.xyz**, hosted on Vercel: every push to `main` deploys it. The build is plain static files, so any host works.
+The live site is **https://eqlforge.lokisoft.xyz**, hosted on Vercel, which builds and deploys every push to `main` (build command `pnpm build`, output folder `out`). Nothing needs setting: the site's address is already the default in `src/app/layout.tsx`.
 
-**GitHub Pages:** push this repository to GitHub, then in **Settings → Pages** set the source to **GitHub Actions**. `.github/workflows/pages.yml` builds and publishes on every push to `main`, setting the right sub-folder (`/eqlforgewebsite`) on its own. With a custom domain, the sub-folder is left out automatically.
+The build is plain static files, so any other host works too: run `pnpm build` and upload the contents of `out/`. To host it in a sub-folder, build with that folder as the base path (`NEXT_PUBLIC_BASE_PATH=/eqlforge pnpm build`), and set `NEXT_PUBLIC_SITE_URL` to the full address so link previews use the right image.
 
-**Vercel or Netlify:** import the repository. Build command `pnpm build`, output folder `out`.
-
-**Any web server:** run `pnpm build` and upload the contents of `out/`. To host it in a sub-folder, build with that folder as the base path:
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/eqlforge pnpm build
-```
-
-Set `NEXT_PUBLIC_SITE_URL` to the site's full address (for example `https://eqlforge.example.com`) so link previews on Discord, Reddit and social media show the right image.
+The old GitHub Pages address (`lokirothbrook.github.io/eqlforgewebsite`) only redirects here; see `.github/workflows/pages.yml`.
 
 ## License
 

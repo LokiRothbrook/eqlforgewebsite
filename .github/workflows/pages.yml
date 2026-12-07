@@ -1,8 +1,12 @@
-name: Deploy to GitHub Pages
+name: Redirect the old GitHub Pages address
+
+# The site lives at https://eqlforge.lokisoft.xyz (Vercel). This keeps the old
+# lokirothbrook.github.io/eqlforgewebsite links working by sending visitors there.
 
 on:
   push:
     branches: [main]
+    paths: [.github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -18,23 +22,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: pnpm
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-        env:
-          # "/eqlforgewebsite" on a project site, empty on a custom domain
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Make the redirect pages
+        run: |
+          mkdir site
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>EQL Forge has moved</title>
+          <link rel="canonical" href="https://eqlforge.lokisoft.xyz/">
+          <meta http-equiv="refresh" content="0; url=https://eqlforge.lokisoft.xyz/">
+          <script>location.replace("https://eqlforge.lokisoft.xyz/" + location.hash)</script>
+          </head><body style="background:#0a0806;color:#ece2cf;font-family:Georgia,serif;text-align:center;padding:80px">
+          <p>EQL Forge has moved to <a style="color:#f4dc9c" href="https://eqlforge.lokisoft.xyz/">eqlforge.lokisoft.xyz</a>.</p>
+          </body></html>
+          HTML
+          cp site/index.html site/404.html
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: out
+          path: site
 
   deploy:
     needs: build
