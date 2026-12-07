@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || SITE_URL),
   title: "EQL Forge: make your own EverQuest Legends UI",
   alternates: { canonical: "/" },
+  verification: { google: "eTM1qNsVSHL7jJBXe8LNCHltFZnZbBzMh2KfOhmiXFU" },
   description,
   applicationName: "EQL Forge",
   keywords: ["EverQuest Legends", "EQL", "EverQuest UI", "EverQuest Legends UI", "custom UI", "UI skin", "EQL Forge"],
