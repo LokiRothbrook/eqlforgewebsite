@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { asset, REPO_URL } from "@/lib/site";
-import { Download, Github } from "./Icons";
+import { asset, KOFI_URL, REPO_URL } from "@/lib/site";
+import { Coffee, Download, Github } from "./Icons";
 
 const LINKS = [
   ["#looks", "Looks"],
@@ -39,6 +39,9 @@ export default function Nav() {
           <a className="only-mobile" href="#download" onClick={() => setOpen(false)}>Download</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source code on GitHub">
             <Github width={18} height={18} style={{ verticalAlign: "-3px" }} />
+          </a>
+          <a href={KOFI_URL} target="_blank" rel="noreferrer" aria-label="Support EQL Forge on Ko-fi" title="Support EQL Forge">
+            <Coffee width={18} height={18} style={{ verticalAlign: "-3px" }} />
           </a>
         </nav>
         <a className="btn primary dl" href="#download"><Download />Download</a>
