@@ -8,6 +8,7 @@ const LINKS = [
   ["#looks", "Looks"],
   ["#features", "Features"],
   ["#tour", "Screenshots"],
+  ["#ingame", "In game"],
   ["#start", "Getting started"],
   ["#faq", "Questions"],
 ];

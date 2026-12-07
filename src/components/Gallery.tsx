@@ -6,7 +6,7 @@ import { asset } from "@/lib/site";
 export type Shot = { file: string; caption: string };
 
 /** Screenshot thumbnails that open full size, with arrow keys to page through. */
-export default function Gallery({ shots, cols }: { shots: Shot[]; cols?: number }) {
+export default function Gallery({ shots, cols, folder = "app" }: { shots: Shot[]; cols?: number; folder?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + shots.length) % shots.length)), [shots.length]);
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function Gallery({ shots, cols }: { shots: Shot[]; cols?: number 
         {shots.map((x, i) => (
           <figure key={x.file}>
             <button type="button" className="shot" onClick={() => setOpen(i)} aria-label={`Open screenshot: ${x.caption}`}>
-              <img src={asset(`/img/app/${x.file}.webp`)} alt={x.caption} loading="lazy" />
+              <img src={asset(`/img/${folder}/${x.file}.webp`)} alt={x.caption} loading="lazy" />
             </button>
             <figcaption>{x.caption}</figcaption>
           </figure>
@@ -39,7 +39,7 @@ export default function Gallery({ shots, cols }: { shots: Shot[]; cols?: number 
       {s && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={s.caption} onClick={() => setOpen(null)}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={asset(`/img/app/${s.file}.webp`)} alt={s.caption} />
+            <img src={asset(`/img/${folder}/${s.file}.webp`)} alt={s.caption} />
             <figcaption>{s.caption}</figcaption>
           </figure>
           <button className="lb-btn lb-close" aria-label="Close" onClick={() => setOpen(null)}>✕</button>

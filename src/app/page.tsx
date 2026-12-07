@@ -38,6 +38,15 @@ const TOUR = [
   { file: "fantasy-parts", caption: "Fantasy item slots" },
 ];
 
+const INGAME = [
+  { file: "01-bank-and-bags", caption: "Bank and bags, color-coded" },
+  { file: "02-starfield-equipment", caption: "Starfield background" },
+  { file: "03-ember-bags", caption: "Cracked ember texture" },
+  { file: "04-map-equipment", caption: "Map texture" },
+  { file: "05-neon-purple-bank", caption: "Neon purple with the stats panel" },
+  { file: "06-crimson-bank-bags", caption: "Crimson with the big clock" },
+];
+
 const MORE = [
   { icon: I.Cursor, title: "Cursors", text: "Neon or fantasy mouse cursors." },
   { icon: I.Compass, title: "Compass and clock", text: "Show only what you want: zone, location, game time or real time. Or just a big clock." },
@@ -350,6 +359,16 @@ export default function Home() {
             <Head title="Screenshots">Click any picture to see it bigger.</Head>
             <div className="reveal">
               <Gallery shots={TOUR} />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- in game ---------------- */}
+        <section id="ingame">
+          <div className="wrap">
+            <Head title="In game">Real screenshots from EverQuest Legends with UIs made in EQL Forge.</Head>
+            <div className="reveal">
+              <Gallery shots={INGAME} folder="ingame" />
             </div>
           </div>
         </section>
