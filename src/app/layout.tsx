@@ -10,7 +10,7 @@ const description =
   "Build your own EverQuest Legends UI from the game files already on your computer. Neon, fantasy and classic looks, your own colors, all your bags in one window and much more. Free, no art editing, no XML.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://lokirothbrook.github.io/eqlforgewebsite"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://eqlforge.lokisoft.xyz"),
   title: "EQL Forge: forge your own EverQuest Legends UI",
   description,
   applicationName: "EQL Forge",

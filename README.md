@@ -39,7 +39,7 @@ cwebp -q 82 -resize 1440 0 ../eqlforge/docs/screenshots/forge-colors.png -o publ
 
 ## Deploying
 
-The build is plain static files, so any host works.
+The live site is **https://eqlforge.lokisoft.xyz**, hosted on Vercel: every push to `main` deploys it. The build is plain static files, so any host works.
 
 **GitHub Pages:** push this repository to GitHub, then in **Settings → Pages** set the source to **GitHub Actions**. `.github/workflows/pages.yml` builds and publishes on every push to `main`, setting the right sub-folder (`/eqlforgewebsite`) on its own. With a custom domain, the sub-folder is left out automatically.
 
