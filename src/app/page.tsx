@@ -264,7 +264,8 @@ export default function Home() {
             <Feature flip title="All your bags in one window" media={<Zoom file="forge-bags" caption="Bags and bank" />}>
               <p>
                 Every bag in one window, each with its own color, so you always know where an item is. Your bank gets the same. EQL Forge can read
-                your real bag sizes from the game, so everything fits.
+                your real bag sizes from the game, so everything fits. Prefer the game&apos;s own inventory? Keep it, and just add the Bags and
+                Bank tabs.
               </p>
             </Feature>
 
@@ -299,6 +300,7 @@ export default function Home() {
                 <li>Item slots on your player window, like your weapons</li>
                 <li>A red border that flashes while auto attack is on</li>
                 <li>A border around your target in its con color</li>
+                <li>Bigger buff icons, so your DoTs and debuffs are easy to spot</li>
                 <li>Buffs above, below or hidden, and a wider pet window</li>
               </ul>
             </Feature>
