@@ -75,6 +75,10 @@ const FAQ: [string, React.ReactNode][] = [
     "Why does Windows warn me when I install it?",
     <>Windows shows this warning for new programs that aren&apos;t signed yet. Signing is on the way. Until then, click <b>More info</b>, then <b>Run anyway</b>.</>,
   ],
+  [
+    "Does it work on Windows 7 or 8?",
+    <>No. EQL Forge needs Windows 10 or 11. It uses Microsoft&apos;s WebView2 to show its window, and WebView2 no longer supports Windows 7 and 8, so the installer can&apos;t finish there.</>,
+  ],
   ["My Mac won't open it.", <>The first time, right-click EQL Forge in Applications, choose <b>Open</b>, then confirm.</>],
   [
     "Does it collect any data?",

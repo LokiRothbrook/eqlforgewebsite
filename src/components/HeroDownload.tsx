@@ -27,7 +27,7 @@ export default function HeroDownload() {
         <a className="btn big" href="#looks">See the looks</a>
       </div>
       <p className="meta">
-        Free · Windows, Linux and Mac ·{" "}
+        Free · Windows 10 and 11, Linux and Mac ·{" "}
         <a href="#download">{os ? "Other downloads" : "All downloads"}</a>
       </p>
     </>

@@ -5,7 +5,7 @@ import { RELEASES_URL } from "@/lib/site";
 import { Apple, Download, Linux, Windows } from "./Icons";
 
 const CARDS: { os: OS; icon: typeof Windows; blurb: string }[] = [
-  { os: "windows", icon: Windows, blurb: "For Windows 10 and 11." },
+  { os: "windows", icon: Windows, blurb: "For Windows 10 and 11. Windows 7 and 8 aren't supported." },
   { os: "linux", icon: Linux, blurb: "Not sure which one? Get the AppImage. It works on any Linux and updates itself." },
   { os: "mac", icon: Apple, blurb: "For Apple silicon and Intel Macs." },
 ];
