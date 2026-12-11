@@ -13,3 +13,10 @@ export const FALLBACK_VERSION = "1.1.0";
 
 /** Paths under public/, with the base path for sub-folder hosting. */
 export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${p}`;
+
+/**
+ * EQL Forge in the browser: a ready-made page in public/create/ (built by
+ * scripts/build-web.sh in the eqlforge project). `next dev` only finds files
+ * in public/ by their full name.
+ */
+export const CREATE_URL = asset(process.env.NODE_ENV === "development" ? "/create/index.html" : "/create/");

@@ -181,14 +181,14 @@ button.shot:hover { border-color: var(--gold); }
 .nav .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
 .brand img { width: 40px; height: 40px; filter: drop-shadow(0 0 10px rgba(155, 107, 255, 0.35)); }
-.brand b { font-family: var(--font-display), serif; font-size: 20px; letter-spacing: 0.06em; display: block; line-height: 1; }
+.brand b { font-family: var(--font-display), serif; font-size: 20px; letter-spacing: 0.06em; display: block; line-height: 1; white-space: nowrap; }
 .brand small { font-family: var(--font-display), serif; font-size: 10px; letter-spacing: 0.35em; color: var(--faint); text-transform: uppercase; }
-.nav-links { display: flex; gap: 24px; margin-left: auto; }
+.nav-links { display: flex; gap: clamp(12px, 1.6vw, 24px); margin-left: auto; white-space: nowrap; }
 .nav-links a { font-family: var(--font-display), serif; font-size: 14px; letter-spacing: 0.08em; color: var(--muted); }
 .nav-links a:hover { color: var(--gold-hi); }
 .nav .btn { padding: 9px 18px; font-size: 14px; }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); color: var(--gold); border-radius: 4px; width: 42px; height: 38px; cursor: pointer; }
-@media (max-width: 960px) {
+@media (max-width: 1160px) {
   .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(10, 8, 6, 0.97); border-bottom: 1px solid var(--line-soft); padding: 8px 20px 18px; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 16px; }
@@ -459,4 +459,4 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); pad
   .dl-card .files .btn { font-size: 14px; padding: 12px 14px; letter-spacing: 0.03em; }
 }
 .nav-links .only-mobile { display: none; }
-@media (max-width: 960px) { .nav-links .only-mobile { display: block; color: var(--gold-hi); } }
+@media (max-width: 1160px) { .nav-links .only-mobile { display: block; color: var(--gold-hi); } }

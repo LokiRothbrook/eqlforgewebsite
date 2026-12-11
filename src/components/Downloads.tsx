@@ -1,7 +1,7 @@
 "use client";
 
 import { mb, OS, OS_NAME, useOS, useRelease } from "@/lib/release";
-import { RELEASES_URL } from "@/lib/site";
+import { CREATE_URL, RELEASES_URL } from "@/lib/site";
 import { Apple, Download, Linux, Windows } from "./Icons";
 
 const CARDS: { os: OS; icon: typeof Windows; blurb: string }[] = [
@@ -44,6 +44,9 @@ export default function Downloads() {
           </div>
         ))}
       </div>
+      <p className="dl-foot">
+        Can&apos;t install it, or on an older Windows? <a href={CREATE_URL}>Make your UI in your browser</a> instead.
+      </p>
       <p className="dl-foot">
         All downloads come from EQL Forge&apos;s <a href={RELEASES_URL} target="_blank" rel="noreferrer">GitHub page</a>.
       </p>

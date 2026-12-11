@@ -1,7 +1,8 @@
 "use client";
 
 import { mb, OS_NAME, useOS, useRelease } from "@/lib/release";
-import { Apple, Download, Linux, Windows } from "./Icons";
+import { CREATE_URL } from "@/lib/site";
+import { Anvil, Apple, Download, Linux, Windows } from "./Icons";
 
 const ICON = { windows: Windows, mac: Apple, linux: Linux };
 
@@ -24,11 +25,17 @@ export default function HeroDownload() {
             </span>
           </span>
         </a>
-        <a className="btn big" href="#looks">See the looks</a>
+        <a className="btn big" href={CREATE_URL}>
+          <Anvil />
+          <span>
+            Make it in your browser
+            <span className="sub">Nothing to install</span>
+          </span>
+        </a>
       </div>
       <p className="meta">
         Free · Windows 10 and 11, Linux and Mac ·{" "}
-        <a href="#download">{os ? "Other downloads" : "All downloads"}</a>
+        <a href="#download">{os ? "Other downloads" : "All downloads"}</a> · <a href="#looks">See the looks</a>
       </p>
     </>
   );

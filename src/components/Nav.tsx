@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { asset, KOFI_URL, REPO_URL } from "@/lib/site";
+import { asset, CREATE_URL, KOFI_URL, REPO_URL } from "@/lib/site";
 import { Coffee, Download, Github } from "./Icons";
 
 const LINKS = [
@@ -36,6 +36,7 @@ export default function Nav() {
           {LINKS.map(([href, label]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
+          <a href={CREATE_URL}>Create</a>
           <a className="only-mobile" href="#download" onClick={() => setOpen(false)}>Download</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source code on GitHub">
             <Github width={18} height={18} style={{ verticalAlign: "-3px" }} />

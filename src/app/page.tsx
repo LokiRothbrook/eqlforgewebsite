@@ -9,7 +9,7 @@ import LooksTabs from "@/components/LooksTabs";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import Zoom from "@/components/Zoom";
-import { asset, ISSUES_URL, KOFI_URL, LICENSE_URL, POLICY_URL, RELEASES_URL, REPO_URL, SITE_URL } from "@/lib/site";
+import { asset, CREATE_URL, ISSUES_URL, KOFI_URL, LICENSE_URL, POLICY_URL, RELEASES_URL, REPO_URL, SITE_URL } from "@/lib/site";
 
 const TEXTURES = ["leather", "marble", "plate", "stone", "bark", "wood", "damask", "hide", "starchart", "fur"];
 const TEXTURE_NAME: Record<string, string> = { starchart: "Star chart" };
@@ -77,7 +77,15 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     "Does it work on Windows 7 or 8?",
-    <>No. EQL Forge needs Windows 10 or 11. It uses Microsoft&apos;s WebView2 to show its window, and WebView2 no longer supports Windows 7 and 8, so the installer can&apos;t finish there.</>,
+    <>The app doesn&apos;t. It needs Windows 10 or 11, because the Microsoft WebView2 it uses to show its window no longer supports Windows 7 and 8. You can still <a href={CREATE_URL}>make your UI in your browser</a>, with an up-to-date Chrome or Firefox for your Windows.</>,
+  ],
+  [
+    "Can I make a UI without installing anything?",
+    <>Yes. <a href={CREATE_URL}>Make it in your browser</a>: pick your game&apos;s <code>uifiles</code> folder, choose your look and download the finished UI as a zip. The app does more: it finds your game, installs your UI for you, backs up your settings and rebuilds after patches.</>,
+  ],
+  [
+    "Does the browser version upload my game files?",
+    <>No. Everything happens on your computer. Your browser may use the word &quot;upload&quot; when you pick the folder, but nothing is sent anywhere.</>,
   ],
   ["My Mac won't open it.", <>The first time, right-click EQL Forge in Applications, choose <b>Open</b>, then confirm.</>],
   [
