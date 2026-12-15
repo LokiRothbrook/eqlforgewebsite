@@ -50,13 +50,16 @@ const INGAME = [
 const MORE = [
   { icon: I.Group, title: "Group window", text: "All 7 member rows, F keys, and your stats, equipment and bags right beside your group. Still being tested." },
   { icon: I.Hourglass, title: "Buff and song windows", text: "Icons with names or on their own, in columns or rows, any size, with or without a frame." },
-  { icon: I.Gem, title: "Spell bars", text: "Vine, Bones, Femurs, Holy, Lightning or Elemental, some with animated flames, stars and lightning." },
+  { icon: I.Gem, title: "Spell bars", text: "A spell bar for every class, from shields and prayer beads to lightning and a lyre with floating notes, plus a glowing Galaxy bar. Many are animated." },
   { icon: I.Cursor, title: "Cursors", text: "Neon or fantasy mouse cursors." },
   { icon: I.Compass, title: "Compass and clock", text: "Show only what you want: zone, location, game time or real time. Or just a big clock." },
   { icon: I.Book, title: "Spellbooks", text: "A starry spellbook or an old leather one." },
   { icon: I.Droplet, title: "Health and mana bars", text: "Animated bars that look like liquid." },
   { icon: I.Layout, title: "Window layouts", text: "Ready-made window layouts for screens from 720p to 4K." },
   { icon: I.Sparkle, title: "Button colors", text: "Pick the color of the close, minimize and help buttons." },
+  { icon: I.Archive, title: "Trash and hidden UIs", text: "Deleted UIs wait in the Trash so you can bring them back. Hide the ones you don't use right now." },
+  { icon: I.Refresh, title: "Rebuild all", text: "After a game update, rebuild every UI you've made with one button." },
+  { icon: I.Rune, title: "Rename any time", text: "Save a UI under a new name and its game folder is renamed too, with your characters switched over." },
 ];
 
 const FAQ: [string, React.ReactNode][] = [
@@ -231,7 +234,11 @@ export default function Home() {
             <Head title="Features">Change as much or as little as you like.</Head>
 
             <Feature title="See it before you build it" media={<Zoom file="forge-fantasy" caption="Fantasy class themes" />}>
-              <p>Every change shows up in the preview right away. Close-ups let you check buttons, icons and item slots before you build.</p>
+              <p>
+                The preview shows what the page you&apos;re on changes: the spell bar on the spell bar page, your player window on the player window
+                page, and so on. Windows are drawn from your own game files, and spell bars, liquid bars and target rings move the way they do in game.
+                One click shows every window together.
+              </p>
             </Feature>
 
             <Feature flip title="Any colors you like" media={<Zoom file="forge-colors" caption="All the color sets" />}>
@@ -313,7 +320,7 @@ export default function Home() {
               <ul>
                 <li>A stats panel with the stats you choose, including unspent AA</li>
                 <li>Item slots on your player window, like your weapons</li>
-                <li>A red border that flashes while auto attack is on</li>
+                <li>A red border that flashes while auto attack is on, and crossed swords next to your class</li>
                 <li>A border around your target in its con color</li>
                 <li>Bigger buff icons, so your DoTs and debuffs are easy to spot</li>
                 <li>Buffs above, below or hidden, and a wider pet window</li>
