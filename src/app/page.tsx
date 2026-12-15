@@ -48,6 +48,9 @@ const INGAME = [
 ];
 
 const MORE = [
+  { icon: I.Group, title: "Group window", text: "All 7 member rows, F keys, and your stats, equipment and bags right beside your group. Still being tested." },
+  { icon: I.Hourglass, title: "Buff and song windows", text: "Icons with names or on their own, in columns or rows, any size, with or without a frame." },
+  { icon: I.Gem, title: "Spell bars", text: "Vine, Bones, Femurs, Holy, Lightning or Elemental, some with animated flames, stars and lightning." },
   { icon: I.Cursor, title: "Cursors", text: "Neon or fantasy mouse cursors." },
   { icon: I.Compass, title: "Compass and clock", text: "Show only what you want: zone, location, game time or real time. Or just a big clock." },
   { icon: I.Book, title: "Spellbooks", text: "A starry spellbook or an old leather one." },
