@@ -30,10 +30,12 @@ const TOUR = [
   { file: "forge-colors", caption: "33 color sets" },
   { file: "forge-backgrounds", caption: "Backgrounds and textures" },
   { file: "forge-icons", caption: "Buttons and icons" },
+  { file: "forge-spellbar", caption: "Spell bars" },
   { file: "forge-bags", caption: "All your bags in one window" },
   { file: "forge-player", caption: "Player window options" },
+  { file: "forge-target", caption: "Target window" },
+  { file: "forge-group", caption: "Group window" },
   { file: "settings-backups", caption: "Backups" },
-  { file: "settings-about", caption: "Updates" },
   { file: "icons", caption: "Neon and fantasy icons" },
   { file: "fantasy-parts", caption: "Fantasy item slots" },
 ];
@@ -233,7 +235,7 @@ export default function Home() {
           <div className="wrap">
             <Head title="Features">Change as much or as little as you like.</Head>
 
-            <Feature title="See it before you build it" media={<Zoom file="forge-fantasy" caption="Fantasy class themes" />}>
+            <Feature title="See it before you build it" media={<Zoom file="forge-spellbar" caption="The preview follows the page you're on" />}>
               <p>
                 The preview shows what the page you&apos;re on changes: the spell bar on the spell bar page, your player window on the player window
                 page, and so on. Windows are drawn from your own game files, and spell bars, liquid bars and target rings move the way they do in game.
